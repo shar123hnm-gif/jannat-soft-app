@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جنات سوفت - نظام المحاسبة والإدارة</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#2ecc71">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="جنات سوفت">
+    <link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+    <div id="app">
+        <!-- الشاشة الرئيسية -->
+        <div id="home-screen" class="screen active">
+            <header class="app-header">
+                <h1>جنات سوفت</h1>
+                <p>نظام المحاسبة والإدارة</p>
+            </header>
+            
+            <div class="stats-container">
+                <div class="stat-card">
+                    <span class="stat-number" id="transactions-count">0</span>
+                    <span class="stat-label">القيود</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="customers-count">0</span>
+                    <span class="stat-label">العملاء</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="products-count">0</span>
+                    <span class="stat-label">المنتجات</span>
+                </div>
+            </div>
+            
+            <div class="menu-container">
+                <button class="menu-button" onclick="showScreen('transactions')">
+                    <span class="menu-icon">📊</span>
+                    القيود المحاسبية
+                </button>
+                <button class="menu-button" onclick="showScreen('customers')">
+                    <span class="menu-icon">👥</span>
+                    إدارة العملاء
+                </button>
+                <button class="menu-button" onclick="showScreen('products')">
+                    <span class="menu-icon">📦</span>
+                    إدارة المنتجات
+                </button>
+                <button class="menu-button" onclick="showScreen('reports')">
+                    <span class="menu-icon">📈</span>
+                    التقارير
+                </button>
+            </div>
+        </div>
+
+        <!-- شاشة القيود المحاسبية -->
+        <div id="transactions-screen" class="screen">
+            <header class="screen-header">
+                <button class="back-button" onclick="showScreen('home')">← الرئيسية</button>
+                <h2>القيود المحاسبية</h2>
+                <button class="add-button" onclick="showModal('transaction-modal')">إضافة +</button>
+            </header>
+            
+            <div class="content">
+                <div id="transactions-list" class="list-container">
+                    <p class="empty-message">لا توجد قيود محاسبية</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة العملاء -->
+        <div id="customers-screen" class="screen">
+            <header class="screen-header">
+                <button class="back-button" onclick="showScreen('home')">← الرئيسية</button>
+                <h2>إدارة العملاء</h2>
+                <button class="add-button" onclick="showModal('customer-modal')">إضافة +</button>
+            </header>
+            
+            <div class="content">
+                <div id="customers-list" class="list-container">
+                    <p class="empty-message">لا يوجد عملاء</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة المنتجات -->
+        <div id="products-screen" class="screen">
+            <header class="screen-header">
+                <button class="back-button" onclick="showScreen('home')">← الرئيسية</button>
+                <h2>إدارة المنتجات</h2>
+                <button class="add-button" onclick="showModal('product-modal')">إضافة +</button>
+            </header>
+            
+            <div class="content">
+                <div id="products-list" class="list-container">
+                    <p class="empty-message">لا توجد منتجات</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- شاشة التقارير -->
+        <div id="reports-screen" class="screen">
+            <header class="screen-header">
+                <button class="back-button" onclick="showScreen('home')">← الرئيسية</button>
+                <h2>التقارير</h2>
+            </header>
+            
+            <div class="content">
+                <div class="reports-container">
+                    <div class="report-card">
+                        <h3>تقرير القيود المحاسبية</h3>
+                        <p>إجمالي المدين: <span id="total-debit">0</span></p>
+                        <p>إجمالي الدائن: <span id="total-credit">0</span></p>
+                        <p>الرصيد الإجمالي: <span id="total-balance">0</span></p>
+                    </div>
+                    
+                    <div class="report-card">
+                        <h3>تقرير العملاء</h3>
+                        <p>عدد العملاء: <span id="customers-report-count">0</span></p>
+                        <p>إجمالي أرصدة العملاء: <span id="customers-total-balance">0</span></p>
+                    </div>
+                    
+                    <div class="report-card">
+                        <h3>تقرير المنتجات</h3>
+                        <p>عدد المنتجات: <span id="products-report-count">0</span></p>
+                        <p>إجمالي قيمة المخزون: <span id="products-total-value">0</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة قيد محاسبي -->
+    <div id="transaction-modal" class="modal">
+        <div class="modal-content">
+            <h3>إضافة قيد محاسبي</h3>
+            <form id="transaction-form">
+                <input type="text" id="transaction-description" placeholder="وصف القيد" required>
+                <input type="number" id="transaction-debit" placeholder="المبلغ المدين" step="0.01">
+                <input type="number" id="transaction-credit" placeholder="المبلغ الدائن" step="0.01">
+                <div class="modal-buttons">
+                    <button type="submit">إضافة</button>
+                    <button type="button" onclick="hideModal('transaction-modal')">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة عميل -->
+    <div id="customer-modal" class="modal">
+        <div class="modal-content">
+            <h3>إضافة عميل</h3>
+            <form id="customer-form">
+                <input type="text" id="customer-name" placeholder="اسم العميل" required>
+                <input type="tel" id="customer-phone" placeholder="رقم الهاتف" required>
+                <input type="number" id="customer-balance" placeholder="الرصيد الابتدائي" step="0.01">
+                <div class="modal-buttons">
+                    <button type="submit">إضافة</button>
+                    <button type="button" onclick="hideModal('customer-modal')">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة منتج -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <h3>إضافة منتج</h3>
+            <form id="product-form">
+                <input type="text" id="product-name" placeholder="اسم المنتج" required>
+                <input type="number" id="product-price" placeholder="السعر" step="0.01" required>
+                <input type="number" id="product-quantity" placeholder="الكمية" required>
+                <div class="modal-buttons">
+                    <button type="submit">إضافة</button>
+                    <button type="button" onclick="hideModal('product-modal')">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
